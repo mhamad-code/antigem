@@ -45,8 +45,8 @@ jobs:
       # The site is served from the domain root (https://antigem.github.io/), so the base path is /.
       - name: Build
         env:
-          SITE_BASE: /
-          VITE_SITE_URL: https://antigem.github.io
+          SITE_BASE: /antigem/
+          VITE_SITE_URL: https://mhamad-code.github.io/antigem
         run: pnpm build
 
       - name: Configure Pages
