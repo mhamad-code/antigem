@@ -4,8 +4,9 @@ import { A, useLocation, useParams } from '@solidjs/router'
 import ArrowLeft from 'lucide-solid/icons/arrow-left'
 import ArrowRight from 'lucide-solid/icons/arrow-right'
 import Pencil from 'lucide-solid/icons/pencil'
-import { pages, sections } from 'virtual:docs'
+import { pages, sections, pagesAr, sectionsAr } from 'virtual:docs'
 import { site, isReader, readerLink, stripBase } from '~/lib/site'
+import { isAr, t } from '~/lib/i18n'
 import Search from 'lucide-solid/icons/search'
 import { openViewer, setSearchOpen } from '~/lib/ui'
 
@@ -22,8 +23,10 @@ export default function DocPage() {
   const params = useParams()
   const location = useLocation()
   const reading = () => isReader(location.pathname, location.search)
-  const page = createMemo(() => pages.find((p) => p.slug === (params.slug ?? '').replace(/\/$/, '')))
-  const index = () => pages.findIndex((p) => p === page())
+  const allPages = () => (isAr ? pagesAr : pages)
+  const allSections = () => (isAr ? sectionsAr : sections)
+  const page = createMemo(() => allPages().find((p) => p.slug === (params.slug ?? '').replace(/\/$/, '')))
+  const index = () => allPages().findIndex((p) => p === page())
   const start = () => page()?.slug === 'getting-started/introduction'
   const [notice, setNotice] = createSignal('')
   let timer: number | undefined
@@ -33,18 +36,19 @@ export default function DocPage() {
     setNotice(message)
     timer = window.setTimeout(() => setNotice(''), 2400)
   }
-  const prev = () => pages[index() - 1]
-  const next = () => pages[index() + 1]
-  const section = () => sections.find((s) => s.slug === page()?.section)
+  const prev = () => allPages()[index() - 1]
+  const next = () => allPages()[index() + 1]
+  const section = () => allSections().find((s) => s.slug === page()?.section)
   const [mod] = createResource(page, (p) => p.load())
   const [toc, setToc] = createSignal<TocItem[]>([])
   const [activeId, setActiveId] = createSignal('')
   const [phCount, setPhCount] = createSignal(0)
   let article: HTMLElement | undefined
+  const docsName = () => t('AntiGem docs', 'وثائق AntiGem')
 
   createEffect(() => {
     const p = page()
-    document.title = p ? `${p.title} · AntiGem docs` : 'Not found · AntiGem docs'
+    document.title = p ? `${p.title} · ${docsName()}` : `${t('Not found', 'غير موجود')} · ${docsName()}`
   })
 
   // Set the destination before the first paint, even on a slow or background WebView.
@@ -83,9 +87,9 @@ export default function DocPage() {
     raf = 0
     const items = toc()
     let current = items[0]?.id ?? ''
-    for (const t of items) {
-      const el = document.getElementById(t.id)
-      if (el && el.getBoundingClientRect().top < 140) current = t.id
+    for (const item of items) {
+      const el = document.getElementById(item.id)
+      if (el && el.getBoundingClientRect().top < 140) current = item.id
       else break
     }
     setActiveId(current)
@@ -106,21 +110,21 @@ export default function DocPage() {
     if (anchor && !reading() && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       const link = new URL(anchor.href)
       if (!link.pathname.endsWith('/')) link.pathname += '/'
-      const fallback = () => notify('Copy the section URL from the address bar')
-      if (navigator.clipboard) navigator.clipboard.writeText(link.href).then(() => notify('Section link copied'), fallback)
+      const fallback = () => notify(t('Copy the section URL from the address bar', 'انسخ رابط القسم من شريط العنوان'))
+      if (navigator.clipboard) navigator.clipboard.writeText(link.href).then(() => notify(t('Section link copied', 'تم نسخ رابط القسم')), fallback)
       else fallback()
       return
     }
     const copy = target.closest<HTMLButtonElement>('button.copy')
     if (copy) {
       const code = copy.closest('.code')?.querySelector('pre')?.innerText ?? ''
-      const fallback = () => notify('Select the code and copy it manually')
+      const fallback = () => notify(t('Select the code and copy it manually', 'حدّد الكود وانسخه يدويًا'))
       if (!navigator.clipboard) return fallback()
       navigator.clipboard.writeText(code.replace(/\n$/, '')).then(() => {
-        copy.textContent = 'Copied'
+        copy.textContent = t('Copied', 'تم النسخ')
         copy.classList.add('done')
         setTimeout(() => {
-          copy.textContent = 'Copy'
+          copy.textContent = t('Copy', 'نسخ')
           copy.classList.remove('done')
         }, 1600)
       }, fallback)
@@ -152,8 +156,8 @@ export default function DocPage() {
       when={page()}
       fallback={
         <div class="doc-missing">
-          <h1>Page not found</h1>
-          <p class="lead">There is no docs page at this address. Pick one from the menu, or search.</p>
+          <h1>{t('Page not found', 'الصفحة غير موجودة')}</h1>
+          <p class="lead">{t('There is no docs page at this address. Pick one from the menu, or search.', 'لا توجد صفحة وثائق على هذا العنوان. اختر واحدة من القائمة، أو ابحث.')}</p>
         </div>
       }
     >
@@ -167,7 +171,7 @@ export default function DocPage() {
               <h1>
                 {p().title}
                 <Show when={p().draft}>
-                  <span class="draft-badge">Draft</span>
+                  <span class="draft-badge">{t('Draft', 'مسودة')}</span>
                 </Show>
               </h1>
               <Show when={p().description}>
@@ -175,7 +179,7 @@ export default function DocPage() {
               </Show>
               <Show when={start() && !reading()}>
                 <button class="guide-search" onClick={() => setSearchOpen(true)}>
-                  <Search aria-hidden="true" /> Search steps, settings and errors
+                  <Search aria-hidden="true" /> {t('Search steps, settings and errors', 'ابحث في الخطوات والإعدادات والأخطاء')}
                   <kbd>/</kbd>
                 </button>
               </Show>
@@ -186,7 +190,7 @@ export default function DocPage() {
 
             <Show when={toc().length > 1 && !start()}>
               <details class="toc-mobile">
-                <summary>On this page</summary>
+                <summary>{t('On this page', 'في هذه الصفحة')}</summary>
                 <Toc items={toc()} active={activeId()} />
               </details>
             </Show>
@@ -205,15 +209,15 @@ export default function DocPage() {
 
             <Show when={!reading()}>
             <footer class="doc-foot">
-              <a class="edit-link" href={site.editDocs + p().path} target="_blank" rel="noopener">
-                <Pencil /> Edit this page on GitHub
+              <a class="edit-link" href={(isAr ? site.editDocsAr : site.editDocs) + p().path} target="_blank" rel="noopener">
+                <Pencil /> {t('Edit this page on GitHub', 'عدّل هذه الصفحة على GitHub')}
               </a>
-              <nav class="pager" aria-label="Previous and next page">
+              <nav class="pager" aria-label={t('Previous and next page', 'الصفحة السابقة والتالية')}>
                 <Show when={prev()} fallback={<span />}>
                   {(pp) => (
                     <A class="pager-link" href={`/docs/${pp().slug}`}>
                       <span>
-                        <ArrowLeft /> Previous
+                        {isAr ? <ArrowRight /> : <ArrowLeft />} {t('Previous', 'السابق')}
                       </span>
                       <strong>{pp().label}</strong>
                     </A>
@@ -223,7 +227,7 @@ export default function DocPage() {
                   {(np) => (
                     <A class="pager-link next" href={`/docs/${np().slug}`}>
                       <span>
-                        Next <ArrowRight />
+                        {t('Next', 'التالي')} {isAr ? <ArrowLeft /> : <ArrowRight />}
                       </span>
                       <strong>{np().label}</strong>
                     </A>
@@ -235,9 +239,9 @@ export default function DocPage() {
           </div>
 
           <Show when={!reading()}>
-          <aside class="docs-toc" aria-label="On this page">
+          <aside class="docs-toc" aria-label={t('On this page', 'في هذه الصفحة')}>
             <Show when={toc().length > 1}>
-              <div class="docs-toc-title">On this page</div>
+              <div class="docs-toc-title">{t('On this page', 'في هذه الصفحة')}</div>
               <Toc items={toc()} active={activeId()} />
             </Show>
           </aside>
@@ -254,10 +258,10 @@ export default function DocPage() {
 const Toc = (p: { items: TocItem[]; active: string }) => (
   <ul class="toc">
     <For each={p.items}>
-      {(t) => (
-        <li classList={{ sub: t.depth === 3 }}>
-          <a href={`#${t.id}`} classList={{ active: p.active === t.id }}>
-            {t.text}
+      {(item) => (
+        <li classList={{ sub: item.depth === 3 }}>
+          <a href={`#${item.id}`} classList={{ active: p.active === item.id }}>
+            {item.text}
           </a>
         </li>
       )}

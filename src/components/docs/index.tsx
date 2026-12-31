@@ -7,6 +7,7 @@ import { A } from '@solidjs/router'
 import { screens } from 'virtual:docs'
 import { shotSet, shotSrc, SHOT_H, SHOT_W } from '~/lib/screens'
 import { asset } from '~/lib/site'
+import { t } from '~/lib/i18n'
 
 /** A screenshot name (not a path) whose file doesn't exist yet: a placeholder in dev, left out on the site. */
 const isMissing = (src: string) => !src.includes('/') && !src.includes('.') && !screens.has(src)
@@ -29,7 +30,7 @@ export function Shot(p: { src: string; alt?: string; caption?: string; frame?: b
     return (
       <figure class={`fig shot${p.frame ? ' framed' : ''} shot-ph`} data-shot={p.src}>
         <div class="shot-ph-box">
-          <strong>Screenshot needed</strong>
+          <strong>{t('Screenshot needed', 'لقطة شاشة مطلوبة')}</strong>
           <code>{p.src}</code>
           <Show when={cap}>
             <span class="shot-ph-cap">{cap}</span>
@@ -83,7 +84,13 @@ export function Step(p: ParentProps<{ title: string; shot?: string; frame?: bool
   )
 }
 
-const LABELS = { note: 'Note', tip: 'Tip', important: 'Important', warning: 'Warning', caution: 'Caution' }
+const LABELS = {
+  note: t('Note', 'ملاحظة'),
+  tip: t('Tip', 'نصيحة'),
+  important: t('Important', 'مهم'),
+  warning: t('Warning', 'تحذير'),
+  caution: t('Caution', 'تنبيه'),
+}
 
 /** A colored note box. */
 export function Callout(p: ParentProps<{ type?: keyof typeof LABELS; title?: string }>) {
@@ -134,8 +141,8 @@ export const Code = (p: { code: string; title?: string; children?: JSX.Element }
   <div class="code">
     <div class="code-head">
       <span>{p.title ?? ''}</span>
-      <button type="button" class="copy" aria-label="Copy code">
-        Copy
+      <button type="button" class="copy" aria-label={t('Copy code', 'نسخ الكود')}>
+        {t('Copy', 'نسخ')}
       </button>
     </div>
     <pre>

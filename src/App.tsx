@@ -1,6 +1,7 @@
 import { lazy, onCleanup, onMount, Show, Suspense, type ParentProps } from 'solid-js'
 import { useLocation } from '@solidjs/router'
 import { isReader } from './lib/site'
+import { t } from './lib/i18n'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Viewer from './components/Viewer'
@@ -29,7 +30,7 @@ export default function App(props: ParentProps) {
 
   return (
     <div class="app" classList={{ reading: reading() }}>
-      <a class="skip" href="#main">Skip to content</a>
+      <a class="skip" href="#main">{t('Skip to content', 'انتقل إلى المحتوى')}</a>
       <Show when={!reading()}><Header /></Show>
       <main id="main">
         <Suspense fallback={<div class="route-loading" />}>{props.children}</Suspense>

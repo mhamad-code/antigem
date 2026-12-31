@@ -33,6 +33,18 @@
       }
     </script>
 
+    <!-- Pick the language and direction before the first paint: Arabic devices get Arabic, right to left. -->
+    <script>
+      ;(function () {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en']
+        var first = list.filter(function (l) { return /^(ar|en)(-|_|$)/i.test(l) })[0]
+        var ar = first ? /^ar/i.test(first) : list.some(function (l) { return /^ar/i.test(l) })
+        var el = document.documentElement
+        el.setAttribute('lang', ar ? 'ar' : 'en')
+        el.setAttribute('dir', ar ? 'rtl' : 'ltr')
+      })()
+    </script>
+
     <!-- Pick the saved theme before the first paint, so the page never flashes the wrong colors. -->
     <script>
       ;(function () {

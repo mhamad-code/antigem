@@ -5,9 +5,13 @@ import { lazy } from 'solid-js'
 import '@fontsource-variable/inter'
 import './styles/themes.css'
 import './styles/base.css'
+import './styles/rtl.css'
 import App from './App'
 import Home from './pages/Home'
 import { BASE } from './lib/site'
+import { applyLang } from './lib/i18n'
+
+applyLang()
 
 // The site used to live under /antigem/ (https://antigem.github.io/antigem/): send old links to the same page here.
 if (BASE === '' && /^\/antigem(\/|$)/.test(location.pathname)) {

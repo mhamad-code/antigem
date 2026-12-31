@@ -1,0 +1,20 @@
+{
+  "title": "البدء",
+  "groups": {
+    "الخطوات الأولى": [
+      "introduction",
+      "downloads",
+      "installation",
+      "first-launch",
+      "first-chat"
+    ],
+    "خلفية": [
+      "key-concepts",
+      "how-it-works"
+    ],
+    "المنشآت القائمة": [
+      "moving-from-the-old-app",
+      "updating-and-uninstalling"
+    ]
+  }
+}

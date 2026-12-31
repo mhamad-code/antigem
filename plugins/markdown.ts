@@ -40,6 +40,8 @@ export interface RenderContext {
   slugOf: (absFile: string) => string | undefined
   /** Dev server (placeholders for missing screenshots) or production build (missing screenshots left out). */
   dev: boolean
+  /** Page language, for the small labels the renderer draws (Arabic pages get Arabic labels). */
+  lang?: 'en' | 'ar'
   /** Called for a link to a docs page that doesn't exist. */
   onBrokenLink?: (href: string) => void
 }
@@ -63,12 +65,12 @@ const esc = (s: string) =>
 const plain = (tokens: Token[] | undefined): string =>
   (tokens ?? []).map((t: any) => (t.tokens ? plain(t.tokens) : t.type === 'codespan' ? t.text : t.text ?? '')).join('')
 
-const CALLOUTS: Record<string, { label: string; icon: string }> = {
-  note: { label: 'Note', icon: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>' },
-  tip: { label: 'Tip', icon: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>' },
-  important: { label: 'Important', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 15h.01"/>' },
-  warning: { label: 'Warning', icon: '<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>' },
-  caution: { label: 'Caution', icon: '<path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/>' },
+const CALLOUTS: Record<string, { label: string; labelAr: string; icon: string }> = {
+  note: { label: 'Note', labelAr: 'ملاحظة', icon: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>' },
+  tip: { label: 'Tip', labelAr: 'نصيحة', icon: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>' },
+  important: { label: 'Important', labelAr: 'مهم', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 15h.01"/>' },
+  warning: { label: 'Warning', labelAr: 'تحذير', icon: '<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>' },
+  caution: { label: 'Caution', labelAr: 'تنبيه', icon: '<path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/>' },
 }
 const svg = (inner: string) =>
   `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`
@@ -88,6 +90,8 @@ const sizeCache = new Map<string, Promise<{ width?: number; height?: number }>>(
 
 export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{ html: string; headings: Heading[] }> {
   const hl = await getHighlighter()
+  const ar = ctx.lang === 'ar'
+  const tx = (en: string, arText: string) => (ar ? arText : en)
   const { tokens, headings, md } = lex(src)
 
   // Image sizes (so the page doesn't jump while screenshots load) and screenshot size variants.
@@ -144,7 +148,7 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
     const cap = img.text ? `<span class="shot-ph-cap">${esc(img.text)}</span>` : ''
     return (
       `<figure class="fig ${kind} shot-ph" data-shot="${esc(shotName(img.href))}">` +
-      `<div class="shot-ph-box">${CAMERA}<strong>Screenshot needed</strong><code>${esc(shotName(img.href))}</code>${cap}</div>` +
+      `<div class="shot-ph-box">${CAMERA}<strong>${tx('Screenshot needed', 'لقطة شاشة مطلوبة')}</strong><code>${esc(shotName(img.href))}</code>${cap}</div>` +
       `</figure>`
     )
   }
@@ -162,7 +166,7 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
       'loading="lazy" decoding="async"',
     ].filter(Boolean)
     const cap = img.text ? `<figcaption>${esc(img.text)}</figcaption>` : ''
-    return `<figure class="fig ${kind}" data-zoom role="button" tabindex="0" aria-label="Enlarge ${esc(img.text || 'screenshot')}"><img ${attrs.join(' ')}>${cap}</figure>`
+    return `<figure class="fig ${kind}" data-zoom role="button" tabindex="0" aria-label="${tx('Enlarge', 'تكبير')} ${esc(img.text || tx('screenshot', 'لقطة الشاشة'))}"><img ${attrs.join(' ')}>${cap}</figure>`
   }
 
   // The :::container tokenizer is in lex(); this draws each kind.
@@ -219,7 +223,7 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
           return `<div class="cards">${cards.join('')}</div>`
         }
         case 'details':
-          return `<details class="details"><summary>${esc(token.info || 'Details')}</summary><div class="details-body">${p.parse(kids)}</div></details>`
+          return `<details class="details"><summary>${esc(token.info || tx('Details', 'التفاصيل'))}</summary><div class="details-body">${p.parse(kids)}</div></details>`
         default:
           return `<div class="container-${esc(token.kind)}">${p.parse(kids)}</div>`
       }
@@ -233,7 +237,8 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
         const id = (t as any).id as string
         const inner = this.parser.parseInline(t.tokens)
         if (t.depth === 1) return `<h1>${inner}</h1>`
-        return `<h${t.depth} id="${id}"><a class="anchor" href="#${id}" title="Link to this section" aria-label="Link to this section">#</a>${inner}</h${t.depth}>`
+        const anchorLabel = tx('Link to this section', 'رابط لهذا القسم')
+        return `<h${t.depth} id="${id}"><a class="anchor" href="#${id}" title="${anchorLabel}" aria-label="${anchorLabel}">#</a>${inner}</h${t.depth}>`
       },
       code(t) {
         const info = (t.lang ?? '').trim()
@@ -246,7 +251,7 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
           defaultColor: false,
         })
         const label = title ?? (lang === 'text' ? '' : lang)
-        return `<div class="code"><div class="code-head"><span>${esc(label)}</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div>${html}</div>`
+        return `<div class="code"${ar ? ' dir="ltr"' : ''}><div class="code-head"><span>${esc(label)}</span><button type="button" class="copy" aria-label="${tx('Copy code', 'نسخ الكود')}">${tx('Copy', 'نسخ')}</button></div>${html}</div>`
       },
       paragraph(t) {
         const img = soleImage(t)
@@ -273,8 +278,8 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
         if (!m || !kind || !CALLOUTS[kind]) return `<blockquote>${this.parser.parse(t.tokens)}</blockquote>`
         const rest = first!.raw.slice(m[0].length)
         const body = (rest.trim() ? md.parse(rest) : '') + this.parser.parse(t.tokens.slice(1))
-        const { label, icon } = CALLOUTS[kind]
-        return `<div class="callout callout-${kind}"><div class="callout-title">${svg(icon)}${esc(m[2] || label)}</div><div class="callout-body">${body}</div></div>`
+        const { label, labelAr, icon } = CALLOUTS[kind]
+        return `<div class="callout callout-${kind}"><div class="callout-title">${svg(icon)}${esc(m[2] || tx(label, labelAr))}</div><div class="callout-body">${body}</div></div>`
       },
       table(t) {
         const head = t.header.map((c, i) => `<th${t.align[i] ? ` align="${t.align[i]}"` : ''}>${this.parser.parseInline(c.tokens)}</th>`).join('')
@@ -315,10 +320,35 @@ export function lex(src: string) {
   const headings: Heading[] = []
   md.walkTokens(tokens, (t) => {
     if (t.type !== 'heading') return
-    const text = plain(t.tokens).trim()
-    const id = slugger.slug(text)
+    let text = plain(t.tokens).trim()
+    // A heading can set its own anchor id, like `## Title {#id}`, so translated pages keep the same links.
+    const own = /^(.*?)[ \t]*\{#([^}\s]+)\}$/s.exec(text)
+    if (own) {
+      text = own[1].trim()
+      stripIdMark(t.tokens)
+    }
+    const id = own ? own[2] : slugger.slug(text)
     ;(t as any).id = id
     if (t.depth === 2 || t.depth === 3) headings.push({ depth: t.depth, text, id })
   })
   return { tokens, headings, md }
+}
+
+/** Removes a trailing `{#id}` marker from the inline tokens of a heading. */
+function stripIdMark(tokens: Token[] | undefined): boolean {
+  if (!tokens) return false
+  for (let i = tokens.length - 1; i >= 0; i--) {
+    const t = tokens[i] as any
+    if (t.type === 'text' && typeof t.text === 'string') {
+      const m = /^(.*?)[ \t]*\{#[^}\s]+\}$/s.exec(t.text)
+      if (m) {
+        t.text = m[1]
+        return true
+      }
+      if (t.text.trim()) return false
+    } else if (t.tokens) {
+      if (stripIdMark(t.tokens)) return true
+    } else if (t.type !== 'space') return false
+  }
+  return false
 }

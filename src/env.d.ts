@@ -32,6 +32,9 @@ declare module 'virtual:docs' {
   }
   export const pages: DocPage[]
   export const sections: DocSection[]
+  /** The same lists for the Arabic pages (src/content/docs-ar). */
+  export const pagesAr: DocPage[]
+  export const sectionsAr: DocSection[]
   /** Names of the screenshots that exist (public/screens/480/<name>.webp). */
   export const screens: Set<string>
 }

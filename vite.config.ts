@@ -10,6 +10,7 @@ export default defineConfig({
   plugins: [
     docs({
       dir: 'src/content/docs',
+      arDir: 'src/content/docs-ar',
       // Pages that get their own index.html on build (docs pages are added automatically).
       routes: [
         { path: 'showcase', title: 'Showcase · AntiGem', description: 'Screenshots and a video tour of AntiGem: AI coding agents, a Linux terminal, a code editor and a browser on an Android phone.' },

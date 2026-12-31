@@ -5,18 +5,20 @@ import { createSignal } from 'solid-js'
 export interface Theme {
   id: string
   name: string
+  /** Arabic name shown when the site language is Arabic. */
+  nameAr: string
   scheme: 'dark' | 'light'
   /** Swatch colors for the picker: background, accent, second accent. */
   swatch: [string, string, string]
 }
 
 export const themes: Theme[] = [
-  { id: 'midnight', name: 'Midnight', scheme: 'dark', swatch: ['#07080c', '#5ee7ff', '#c79bff'] },
-  { id: 'daylight', name: 'Daylight', scheme: 'light', swatch: ['#f7f8fb', '#0a84c6', '#7c4dff'] },
-  { id: 'amoled', name: 'AMOLED', scheme: 'dark', swatch: ['#000000', '#5ee7ff', '#ffb86b'] },
-  { id: 'nebula', name: 'Nebula', scheme: 'dark', swatch: ['#0d0818', '#c79bff', '#ff8fd8'] },
-  { id: 'aurora', name: 'Aurora', scheme: 'dark', swatch: ['#05110f', '#4ff0b4', '#5ee7ff'] },
-  { id: 'sand', name: 'Sand', scheme: 'light', swatch: ['#f6f1e8', '#c2410c', '#0f766e'] },
+  { id: 'midnight', name: 'Midnight', nameAr: 'منتصف الليل', scheme: 'dark', swatch: ['#07080c', '#5ee7ff', '#c79bff'] },
+  { id: 'daylight', name: 'Daylight', nameAr: 'ضوء النهار', scheme: 'light', swatch: ['#f7f8fb', '#0a84c6', '#7c4dff'] },
+  { id: 'amoled', name: 'AMOLED', nameAr: 'AMOLED', scheme: 'dark', swatch: ['#000000', '#5ee7ff', '#ffb86b'] },
+  { id: 'nebula', name: 'Nebula', nameAr: 'سديم', scheme: 'dark', swatch: ['#0d0818', '#c79bff', '#ff8fd8'] },
+  { id: 'aurora', name: 'Aurora', nameAr: 'الشفق القطبي', scheme: 'dark', swatch: ['#05110f', '#4ff0b4', '#5ee7ff'] },
+  { id: 'sand', name: 'Sand', nameAr: 'رمال', scheme: 'light', swatch: ['#f6f1e8', '#c2410c', '#0f766e'] },
 ]
 
 const KEY = 'ag-theme'

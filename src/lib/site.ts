@@ -15,6 +15,8 @@ export const site = {
   websiteRepo: 'https://github.com/antigem/antigem.github.io',
   /** "Edit this page" links: this + the page's path inside src/content/docs. */
   editDocs: 'https://github.com/antigem/antigem.github.io/edit/main/src/content/docs/',
+  /** The same for the Arabic pages, inside src/content/docs-ar. */
+  editDocsAr: 'https://github.com/antigem/antigem.github.io/edit/main/src/content/docs-ar/',
   /** The app's version and changelog, read in the browser for the "New version" badge. */
   versionJson: 'https://raw.githubusercontent.com/antigem/antigem/standalone/version.json',
   minAndroid: 'Android 7.0+',

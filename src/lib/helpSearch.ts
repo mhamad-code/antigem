@@ -1,5 +1,6 @@
-import { pages, sections } from 'virtual:docs'
+import { pages, sections, pagesAr, sectionsAr } from 'virtual:docs'
 import { asset } from './site'
+import { isAr } from './i18n'
 
 const clean = (s: string) => s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 const normalize = (s: string) => clean(s)
@@ -20,29 +21,33 @@ const normalize = (s: string) => clean(s)
   .replace(/\b(trash|dustbin)\b/g, 'recycle bin')
 
 type BodyIndex = Record<string, Record<string, string>>
-const makeEntries = (helpText: BodyIndex) => pages.flatMap((p) => {
-  const section = sections.find(s => s.slug === p.section)?.title ?? ''
-  const synonyms = [p.label, ...p.aliases].map(normalize)
-  return [{ id: '', text: p.title }, ...p.headings].map(h => {
-    const body = helpText[p.slug]?.[h.id] ?? ''
-    const label = normalize(h.text)
-    const context = normalize(h.id ? p.title + ' ' + p.label : p.description + ' ' + p.label + ' ' + section)
-    return {
-      title: h.text, page: p.title, description: p.description, section, body,
-      label, context, aliases: h.id ? [] : synonyms,
-      literal: h.id ? [] : [p.label, ...p.aliases].map(clean),
-      hay: [label, context, h.id ? '' : synonyms.join(' '), normalize(body)].join(' '),
-      kind: h.id ? 'heading' as const : 'page' as const,
-      href: '/docs/' + p.slug + '/' + (h.id ? '#' + h.id : ''),
-    }
+const makeEntries = (helpText: BodyIndex) => {
+  const list = isAr ? pagesAr : pages
+  const groups = isAr ? sectionsAr : sections
+  return list.flatMap((p) => {
+    const section = groups.find(s => s.slug === p.section)?.title ?? ''
+    const synonyms = [p.label, ...p.aliases].map(normalize)
+    return [{ id: '', text: p.title }, ...p.headings].map(h => {
+      const body = helpText[p.slug]?.[h.id] ?? ''
+      const label = normalize(h.text)
+      const context = normalize(h.id ? p.title + ' ' + p.label : p.description + ' ' + p.label + ' ' + section)
+      return {
+        title: h.text, page: p.title, description: p.description, section, body,
+        label, context, aliases: h.id ? [] : synonyms,
+        literal: h.id ? [] : [p.label, ...p.aliases].map(clean),
+        hay: [label, context, h.id ? '' : synonyms.join(' '), normalize(body)].join(' '),
+        kind: h.id ? 'heading' as const : 'page' as const,
+        href: '/docs/' + p.slug + '/' + (h.id ? '#' + h.id : ''),
+      }
+    })
   })
-})
+}
 
 // Title and heading results are available while the full text loads or offline.
 let entries = makeEntries({})
 let fullText: Promise<void> | undefined
 export function loadHelpText() {
-  return fullText ??= fetch(asset('docs/search.json'))
+  return fullText ??= fetch(asset(isAr ? 'docs/search.ar.json' : 'docs/search.json'))
     .then(r => {
       if (!r.ok) throw Error('Search data unavailable')
       return r.json()

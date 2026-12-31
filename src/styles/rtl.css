@@ -1,0 +1,257 @@
+/* Right-to-left layout for the Arabic site. Only mirrors positions, borders and arrows; colors, sizes and spacing stay the same. */
+
+/* ---------------------------------------------------------------- Base */
+html[dir='rtl'] .skip {
+  left: auto;
+  right: 12px;
+}
+html[dir='rtl'] .brand {
+  margin-right: 0;
+  margin-left: auto;
+}
+html[dir='rtl'] .nav {
+  margin-right: 0;
+  margin-left: auto;
+}
+@media (min-width: 900px) {
+  html[dir='rtl'] .brand {
+    margin-right: 0;
+    margin-left: 18px;
+  }
+}
+@media (min-width: 1100px) {
+  html[dir='rtl'] .header .download {
+    margin-left: 0;
+    margin-right: 6px;
+  }
+}
+html[dir='rtl'] .search-btn kbd {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir='rtl'] .mobile-menu nav svg {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] .link-arrow svg {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] .link-arrow:hover svg {
+  transform: scaleX(-1) translateX(-3px);
+}
+html[dir='rtl'] .popover {
+  right: auto;
+  left: 0;
+  transform-origin: top left;
+}
+html[dir='rtl'] .theme-option {
+  text-align: right;
+}
+html[dir='rtl'] .theme-option .check {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir='rtl'] .swatch i:nth-child(1) {
+  right: auto;
+  left: 3px;
+}
+html[dir='rtl'] .swatch i:nth-child(2) {
+  right: auto;
+  left: 9px;
+}
+html[dir='rtl'] .lightbox-nav.prev {
+  left: auto;
+  right: 16px;
+}
+html[dir='rtl'] .lightbox-nav.next {
+  right: auto;
+  left: 16px;
+}
+html[dir='rtl'] .lightbox-nav svg,
+html[dir='rtl'] .lightbox-top .lightbox-small svg {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] .lightbox-top > span {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------------ Docs */
+html[dir='rtl'] .docs-side {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 1px solid var(--border);
+  transform: translateX(102%);
+}
+html[dir='rtl'] .docs-side.open {
+  transform: none;
+}
+html[dir='rtl'] .docs-side-head {
+  padding: 0 8px 8px 0;
+}
+html[dir='rtl'] .docs-search {
+  padding: 0 12px 0 10px;
+}
+html[dir='rtl'] .docs-search kbd {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir='rtl'] .docs-bar-btn svg,
+html[dir='rtl'] .docs-bar-crumb svg {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] .docs-group > summary svg {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] .docs-group[open] > summary svg {
+  transform: rotate(-90deg);
+}
+html[dir='rtl'] .docs-side ul {
+  border-left: 0;
+  border-right: 1px solid var(--border);
+  margin-left: 0;
+  margin-right: 10px;
+}
+html[dir='rtl'] .docs-side li a {
+  margin-left: 0;
+  margin-right: -1px;
+  border-left: 0;
+  border-right: 1px solid transparent;
+}
+html[dir='rtl'] .docs-side li a:hover {
+  border-left-color: transparent;
+  border-right-color: var(--border-2);
+}
+html[dir='rtl'] .docs-side li a.active {
+  border-left-color: transparent;
+  border-right-color: var(--accent);
+}
+html[dir='rtl'] .toc li.sub a {
+  padding-left: 0;
+  padding-right: 14px;
+}
+html[dir='rtl'] .pager-link.next {
+  grid-column: 1;
+  text-align: left;
+}
+html[dir='rtl'] .pager-link.next span {
+  justify-content: flex-start;
+}
+html[dir='rtl'] .prose .anchor {
+  left: auto;
+  right: -0.9em;
+  padding-right: 0;
+  padding-left: 0.2em;
+}
+html[dir='rtl'] .prose :where(ul, ol) {
+  padding-left: 0;
+  padding-right: 1.4em;
+}
+html[dir='rtl'] .prose input[type='checkbox'] {
+  margin-right: 0;
+  margin-left: 6px;
+}
+html[dir='rtl'] .prose blockquote {
+  padding: 2px 18px 2px 0;
+  border-left: 0;
+  border-right: 3px solid var(--border-2);
+}
+html[dir='rtl'] .prose th,
+html[dir='rtl'] .prose td {
+  text-align: right;
+}
+html[dir='rtl'] .guide-search {
+  text-align: right;
+}
+html[dir='rtl'] .guide-search kbd {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir='rtl'] .doc-start .cards .card strong::after {
+  content: '←';
+}
+@media (max-width: 760px) {
+  html[dir='rtl'] .prose :is(h2, h3) {
+    padding-right: 0;
+    padding-left: 35px;
+  }
+  html[dir='rtl'] .prose :is(h2, h3) > .anchor {
+    right: auto;
+    left: -3px;
+  }
+  html[dir='rtl'] .reading .prose :is(h2, h3) {
+    padding-left: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ Home */
+html[dir='rtl'] .stats > div:nth-child(odd) {
+  border-right-width: 0;
+  border-left-width: 1px;
+}
+@media (min-width: 760px) {
+  html[dir='rtl'] .stats > div {
+    border-width: 0 0 0 1px !important;
+  }
+  html[dir='rtl'] .stats > div:last-child {
+    border-left-width: 0 !important;
+  }
+}
+html[dir='rtl'] .tile.wide::after {
+  right: auto;
+  left: -20%;
+}
+html[dir='rtl'] .tile-badge {
+  margin-left: 0;
+  margin-right: 8px;
+}
+html[dir='rtl'] .theme-dots i:nth-child(1) {
+  left: auto;
+  right: 8px;
+}
+html[dir='rtl'] .theme-dots i:nth-child(2) {
+  right: auto;
+  left: 8px;
+}
+html[dir='rtl'] .flow-icon span {
+  right: auto;
+  left: -8px;
+}
+html[dir='rtl'] .start-steps li:not(:last-child)::before {
+  left: auto;
+  right: 19px;
+}
+
+/* ----------------------------------------------------------------- Pages */
+html[dir='rtl'] .video-label {
+  text-align: right;
+}
+html[dir='rtl'] .zoom {
+  right: auto;
+  left: 10px;
+}
+html[dir='rtl'] .link {
+  padding-left: 0;
+  padding-right: 47px;
+}
+@media (min-width: 1040px) {
+  html[dir='rtl'] .arch-side {
+    left: auto;
+    right: calc(100% + 28px);
+  }
+}
+html[dir='rtl'] .proto-table th,
+html[dir='rtl'] .proto-table td {
+  text-align: right;
+}
+html[dir='rtl'] .timeline li {
+  padding: 0 58px 30px 0;
+}
+html[dir='rtl'] .timeline li::before {
+  left: auto;
+  right: 19px;
+}
+html[dir='rtl'] .timeline .dot {
+  left: auto;
+  right: 0;
+}

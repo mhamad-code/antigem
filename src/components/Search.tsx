@@ -5,6 +5,7 @@ import SearchIcon from 'lucide-solid/icons/search'
 import FileText from 'lucide-solid/icons/file-text'
 import Hash from 'lucide-solid/icons/hash'
 import { findHelp, loadHelpText } from '~/lib/helpSearch'
+import { t } from '~/lib/i18n'
 import { isReader, readerLink } from '~/lib/site'
 import { setSearchOpen } from '~/lib/ui'
 
@@ -71,14 +72,14 @@ export default function Search() {
   return (
     <Portal>
       <div class="search-overlay" onClick={(e) => e.target === e.currentTarget && close()}>
-        <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the docs">
+        <div class="search-box" role="dialog" aria-modal="true" aria-label={t('Search the docs', 'ابحث في الوثائق')}>
           <div class="search-input">
             <SearchIcon />
             <input
               ref={input}
               value={q()}
-              placeholder="Search steps, settings and errors"
-              aria-label="Search the docs"
+              placeholder={t('Search steps, settings and errors', 'ابحث في الخطوات والإعدادات والأخطاء')}
+              aria-label={t('Search the docs', 'ابحث في الوثائق')}
               role="combobox"
               aria-autocomplete="list"
               aria-controls="help-results"
@@ -89,15 +90,15 @@ export default function Search() {
               onInput={(e) => (setQ(e.currentTarget.value), setActive(0), list.scrollTop = 0)}
               onKeyDown={onKey}
             />
-            <button class="icon-btn" aria-label="Close search" onClick={close}>✕</button>
+            <button class="icon-btn" aria-label={t('Close search', 'إغلاق البحث')} onClick={close}>✕</button>
           </div>
-          <div class="search-results" ref={list} id="help-results" role="listbox" aria-label="Matching guides">
+          <div class="search-results" ref={list} id="help-results" role="listbox" aria-label={t('Matching guides', 'الأدلة المطابقة')}>
             <Show when={textStatus() === 'failed'}>
-              <div class="search-group">Showing titles and headings only</div>
+              <div class="search-group">{t('Showing titles and headings only', 'عرض العناوين والمقدّمات فقط')}</div>
             </Show>
-            <Show when={results().length} fallback={<div class="search-empty">{textStatus() === 'loading' ? 'Searching the full guides…' : 'No results. Try a button name, an error code or fewer words.'}</div>}>
+            <Show when={results().length} fallback={<div class="search-empty">{textStatus() === 'loading' ? t('Searching the full guides…', 'جارٍ البحث في الأدلة الكاملة…') : t('No results. Try a button name, an error code or fewer words.', 'لا توجد نتائج. جرّب اسم زر أو رمز خطأ أو كلمات أقل.')}</div>}>
               <Show when={!q().trim()}>
-                <div class="search-group">Pages</div>
+                <div class="search-group">{t('Pages', 'الصفحات')}</div>
               </Show>
               <For each={results()}>
                 {(hit, i) => (
@@ -128,9 +129,9 @@ export default function Search() {
             </Show>
           </div>
           <div class="search-foot">
-            <span><kbd>↑</kbd> <kbd>↓</kbd> to move</span>
-            <span><kbd>Enter</kbd> to open</span>
-            <span><kbd>Esc</kbd> to close</span>
+            <span><kbd>↑</kbd> <kbd>↓</kbd> {t('to move', 'للتنقل')}</span>
+            <span><kbd>Enter</kbd> {t('to open', 'للفتح')}</span>
+            <span><kbd>Esc</kbd> {t('to close', 'للإغلاق')}</span>
           </div>
         </div>
       </div>

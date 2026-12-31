@@ -1,0 +1,32 @@
+{
+  "title": "أدلة خطوة بخطوة",
+  "groups": {
+    "جرب مشروعًا": [
+      "build-a-web-app",
+      "start-from-github",
+      "test-your-site-in-the-browser",
+      "undo-what-an-agent-did"
+    ],
+    "قم بتوصيل الخدمة": [
+      "use-free-models",
+      "local-models-on-your-pc",
+      "use-agents-on-your-pc",
+      "run-agents-on-a-vps"
+    ],
+    "تخصيص أدواتك": [
+      "make-a-theme",
+      "make-a-slash-command",
+      "make-a-mini-app",
+      "make-a-plugin",
+      "same-mcp-for-every-agent"
+    ],
+    "العمل أثناء التنقل": [
+      "code-hands-free",
+      "let-the-agent-use-your-phone",
+      "look-inside-an-apk",
+      "keep-long-jobs-running",
+      "share-or-export-a-chat",
+      "move-to-a-new-phone"
+    ]
+  }
+}

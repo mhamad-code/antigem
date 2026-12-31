@@ -5,15 +5,17 @@ import X from 'lucide-solid/icons/x'
 import Search from 'lucide-solid/icons/search'
 import Download from 'lucide-solid/icons/download'
 import ChevronRight from 'lucide-solid/icons/chevron-right'
-import { GitHub, Discord, Logo } from './Brand'
-import ThemePicker from './ThemePicker'
+import Discord from 'lucide-solid/icons/message-circle'
+import { GitHub, Logo } from './Brand'
 import { site } from '~/lib/site'
+import { t } from '~/lib/i18n'
+import ThemePicker from './ThemePicker'
 import { setSearchOpen } from '~/lib/ui'
 
 const links = [
-  { href: '/showcase', label: 'Showcase' },
-  { href: '/how-it-works', label: 'How it works' },
-  { href: '/docs', label: 'Docs' },
+  { href: '/showcase', label: t('Showcase', 'معرض الصور') },
+  { href: '/how-it-works', label: t('How it works', 'كيف يعمل') },
+  { href: '/docs', label: t('Docs', 'الوثائق') },
 ]
 
 export default function Header() {
@@ -43,11 +45,11 @@ export default function Header() {
     <>
       <header class="header" classList={{ scrolled: scrolled() || menu() }}>
         <div class="container header-inner">
-          <A href="/" class="brand" aria-label="AntiGem home">
+          <A href="/" class="brand" aria-label={t('AntiGem home', 'الصفحة الرئيسية لـ AntiGem')}>
             <Logo />
             <span>AntiGem</span>
           </A>
-          <nav class="nav" aria-label="Main">
+          <nav class="nav" aria-label={t('Main', 'الرئيسية')}>
             <For each={links}>
               {(l) => (
                 <A href={l.href}>
@@ -58,29 +60,29 @@ export default function Header() {
           </nav>
           <button class="search-btn" onClick={() => setSearchOpen(true)}>
             <Search />
-            Search docs
+            {t('Search docs', 'ابحث في الوثائق')}
             <kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
-          <button class="icon-btn search-icon" aria-label="Search docs" onClick={() => setSearchOpen(true)}>
+          <button class="icon-btn search-icon" aria-label={t('Search docs', 'ابحث في الوثائق')} onClick={() => setSearchOpen(true)}>
             <Search />
           </button>
           <ThemePicker />
-          <a class="icon-btn" href={site.repo} target="_blank" rel="noopener" aria-label="AntiGem on GitHub">
+          <a class="icon-btn" href={site.repo} target="_blank" rel="noopener" aria-label={t('AntiGem on GitHub', 'AntiGem على GitHub')}>
             <GitHub />
           </a>
           <a class="btn btn-primary btn-sm download" href={site.releases} target="_blank" rel="noopener">
             <Download />
-            Download
+            {t('Download', 'تنزيل')}
           </a>
-          <button class="icon-btn menu-toggle" aria-label={menu() ? 'Close menu' : 'Open menu'} aria-expanded={menu()} onClick={() => setMenu(!menu())}>
+          <button class="icon-btn menu-toggle" aria-label={menu() ? t('Close menu', 'إغلاق القائمة') : t('Open menu', 'فتح القائمة')} aria-expanded={menu()} onClick={() => setMenu(!menu())}>
             {menu() ? <X /> : <Menu />}
           </button>
         </div>
       </header>
       <div class="mobile-menu" classList={{ open: menu() }} aria-hidden={!menu()}>
-        <nav aria-label="Mobile">
+        <nav aria-label={t('Mobile', 'الجوال')}>
           <A href="/">
-            Home <ChevronRight />
+            {t('Home', 'الرئيسية')} <ChevronRight />
           </A>
           <For each={links}>
             {(l) => (
@@ -92,10 +94,10 @@ export default function Header() {
         </nav>
         <div class="menu-actions">
           <a class="btn btn-primary btn-lg" href={site.releases} target="_blank" rel="noopener">
-            <Download /> Download the APK
+            <Download /> {t('Download the APK', 'تنزيل APK')}
           </a>
           <a class="btn btn-ghost btn-lg" href={site.discord} target="_blank" rel="noopener">
-            <Discord /> Join the Discord
+            <Discord /> {t('Join the Discord', 'انضم إلى Discord')}
           </a>
         </div>
       </div>

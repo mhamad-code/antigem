@@ -2,6 +2,7 @@ import { createSignal, For, onCleanup, onMount, Show } from 'solid-js'
 import Palette from 'lucide-solid/icons/palette'
 import Check from 'lucide-solid/icons/check'
 import { setTheme, themeChoice, themes } from '~/lib/theme'
+import { t } from '~/lib/i18n'
 
 export default function ThemePicker() {
   const [open, setOpen] = createSignal(false)
@@ -27,28 +28,28 @@ export default function ThemePicker() {
 
   return (
     <div class="popover-wrap" ref={wrap}>
-      <button class="icon-btn" aria-label="Change theme" aria-haspopup="menu" aria-expanded={open()} onClick={() => setOpen(!open())}>
+      <button class="icon-btn" aria-label={t('Change theme', 'تغيير السمة')} aria-haspopup="menu" aria-expanded={open()} onClick={() => setOpen(!open())}>
         <Palette />
       </button>
       <Show when={open()}>
         <div class="popover" role="menu">
-          <div class="popover-title">Theme</div>
+          <div class="popover-title">{t('Theme', 'السمة')}</div>
           <button class="theme-option" role="menuitemradio" aria-checked={themeChoice() === 'system'} onClick={() => pick('system')}>
             <span class="swatch system" />
-            Match device
+            {t('Match device', 'مطابقة الجهاز')}
             <Show when={themeChoice() === 'system'}>
               <Check class="check" />
             </Show>
           </button>
           <For each={themes}>
-            {(t) => (
-              <button class="theme-option" role="menuitemradio" aria-checked={themeChoice() === t.id} onClick={() => pick(t.id)}>
-                <span class="swatch" style={{ background: t.swatch[0] }}>
-                  <i style={{ background: t.swatch[2] }} />
-                  <i style={{ background: t.swatch[1] }} />
+            {(theme) => (
+              <button class="theme-option" role="menuitemradio" aria-checked={themeChoice() === theme.id} onClick={() => pick(theme.id)}>
+                <span class="swatch" style={{ background: theme.swatch[0] }}>
+                  <i style={{ background: theme.swatch[2] }} />
+                  <i style={{ background: theme.swatch[1] }} />
                 </span>
-                {t.name}
-                <Show when={themeChoice() === t.id}>
+                {t(theme.name, theme.nameAr)}
+                <Show when={themeChoice() === theme.id}>
                   <Check class="check" />
                 </Show>
               </button>

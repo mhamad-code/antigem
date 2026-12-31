@@ -1,0 +1,36 @@
+{
+  "title": "الإعدادات",
+  "groups": {
+    "البحث عن عنصر تحكم": [
+      "overview"
+    ],
+    "التفضيلات الشخصية": [
+      "appearance",
+      "themes",
+      "chat-and-navigation",
+      "battery",
+      "notifications",
+      "language",
+      "home-screen"
+    ],
+    "المساعدون": [
+      "agents",
+      "jarvis",
+      "teams"
+    ],
+    "مساحة العمل": [
+      "terminal",
+      "termux-support",
+      "where-agents-run",
+      "device-tools",
+      "extensions"
+    ],
+    "البيانات والدعم": [
+      "privacy",
+      "data-and-recovery",
+      "about",
+      "updates",
+      "diagnostics"
+    ]
+  }
+}

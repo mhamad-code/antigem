@@ -1,0 +1,16 @@
+{
+  "title": "استكشاف الأخطاء وإصلاحها والأسئلة الشائعة",
+  "groups": {
+    "عند التعطل": [
+      "troubleshooting",
+      "reconnect",
+      "missing-work",
+      "debugging"
+    ],
+    "المزيد من المساعدة": [
+      "faq",
+      "limitations",
+      "get-help"
+    ]
+  }
+}

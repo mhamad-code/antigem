@@ -1,0 +1,41 @@
+{
+  "title": "الدردشة والملفات ومساحة العمل",
+  "groups": {
+    "محادثة": [
+      "main-screen",
+      "chat",
+      "chat-controls",
+      "chat-history",
+      "revisit-a-chat",
+      "chat-presets",
+      "message-queue",
+      "chat-troubleshooting"
+    ],
+    "الوسائط والمشاركة": [
+      "attachments",
+      "pdf-reader",
+      "voice-and-audio",
+      "rich-replies",
+      "floating-chat-and-gemmy",
+      "background-and-notifications"
+    ],
+    "الملفات والتخزين": [
+      "files-and-notes",
+      "moving-files",
+      "storage-analyzer",
+      "recycle-bin",
+      "notes-and-to-dos"
+    ],
+    "الكود والمشاريع": [
+      "projects",
+      "editor-and-git",
+      "search-and-replace",
+      "git",
+      "gitlab",
+      "run",
+      "terminal",
+      "terminal-settings",
+      "browser"
+    ]
+  }
+}

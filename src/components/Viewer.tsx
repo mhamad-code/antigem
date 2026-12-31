@@ -5,6 +5,7 @@ import ZoomOut from 'lucide-solid/icons/zoom-out'
 import X from 'lucide-solid/icons/x'
 import ChevronLeft from 'lucide-solid/icons/chevron-left'
 import ChevronRight from 'lucide-solid/icons/chevron-right'
+import { t } from '~/lib/i18n'
 import { setViewer, viewer } from '~/lib/ui'
 
 // Full-screen image viewer: tap a screenshot to open. Swipe, arrow keys or the buttons to move; Esc to close.
@@ -66,17 +67,17 @@ export default function Viewer() {
   return (
     <Show when={viewer()}>
       <Portal>
-        <div class="lightbox" classList={{ magnified: zoom() }} role="dialog" aria-modal="true" aria-label="Image viewer" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <div class="lightbox" classList={{ magnified: zoom() }} role="dialog" aria-modal="true" aria-label={t('Image viewer', 'عارض الصور')} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <div class="lightbox-top">
             <span>{count() > 1 ? `${v().index + 1} / ${count()}` : ''}</span>
             <Show when={count() > 1}>
-              <button class="icon-btn lightbox-small" aria-label="Previous image" onClick={() => go(-1)}><ChevronLeft /></button>
-              <button class="icon-btn lightbox-small" aria-label="Next image" onClick={() => go(1)}><ChevronRight /></button>
+              <button class="icon-btn lightbox-small" aria-label={t('Previous image', 'الصورة السابقة')} onClick={() => go(-1)}><ChevronLeft /></button>
+              <button class="icon-btn lightbox-small" aria-label={t('Next image', 'الصورة التالية')} onClick={() => go(1)}><ChevronRight /></button>
             </Show>
-            <button class="icon-btn" aria-label={zoom() ? 'Fit image' : 'Zoom in'} onClick={toggle}>
+            <button class="icon-btn" aria-label={zoom() ? t('Fit image', 'ملاءمة الصورة') : t('Zoom in', 'تكبير')} onClick={toggle}>
               <Show when={zoom()} fallback={<ZoomIn />}><ZoomOut /></Show>
             </button>
-            <button ref={closeButton} class="icon-btn" aria-label="Close" onClick={close}>
+            <button ref={closeButton} class="icon-btn" aria-label={t('Close', 'إغلاق')} onClick={close}>
               <X />
             </button>
           </div>
@@ -85,10 +86,10 @@ export default function Viewer() {
               {(it) => <img src={it.src} srcset={it.srcset} sizes="(max-width: 760px) 92vw, 480px" alt={it.alt} onClick={toggle} />}
             </Show>
             <Show when={count() > 1}>
-              <button class="lightbox-nav prev" aria-label="Previous" onClick={() => go(-1)}>
+              <button class="lightbox-nav prev" aria-label={t('Previous', 'السابق')} onClick={() => go(-1)}>
                 <ChevronLeft />
               </button>
-              <button class="lightbox-nav next" aria-label="Next" onClick={() => go(1)}>
+              <button class="lightbox-nav next" aria-label={t('Next', 'التالي')} onClick={() => go(1)}>
                 <ChevronRight />
               </button>
             </Show>

@@ -1,0 +1,40 @@
+{
+  "title": "الميزات والاتصالات",
+  "groups": {
+    "الصوت والتعاون": [
+      "jarvis",
+      "jarvis-voice",
+      "jarvis-tasks",
+      "teams",
+      "team-tasks",
+      "team-routines"
+    ],
+    "بيئة العمل": [
+      "github",
+      "connect-to-pc",
+      "server-mode",
+      "ubuntu-chroot",
+      "x11-desktop",
+      "termux-api",
+      "on-device-models"
+    ],
+    "أدوات الجهاز": [
+      "device-access",
+      "android-automation",
+      "network-interceptor",
+      "reverse-engineering"
+    ],
+    "التخصيص والتوسعة": [
+      "mini-apps",
+      "pets",
+      "home-screen",
+      "stem-and-diagrams"
+    ],
+    "حماية عملك": [
+      "private-space",
+      "project-checkpoints",
+      "backups",
+      "data-protection"
+    ]
+  }
+}
