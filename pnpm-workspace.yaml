@@ -1,0 +1,6 @@
+overrides:
+  es-module-lexer: 3.0.6
+
+allowBuilds:
+  '@firebase/util': false
+  protobufjs: false

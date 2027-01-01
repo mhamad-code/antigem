@@ -29,14 +29,5 @@
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vite-plugin-solid": "2.11.17"
-  },
-  "pnpm": {
-    "overrides": {
-      "es-module-lexer": "3.0.6"
-    },
-    "ignoredBuiltDependencies": [
-      "@firebase/util",
-      "protobufjs"
-    ]
   }
 }
