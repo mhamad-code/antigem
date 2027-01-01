@@ -9,7 +9,8 @@ dist-ssr/
 .vite/
 .cache/
 
-# Env files with private values (.env holds only the public site address and is committed)
+# Env files: never committed. Firebase settings come from GitHub Actions secrets in CI.
+.env
 .env.local
 .env.*.local
 

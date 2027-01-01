@@ -5,6 +5,7 @@ import { t } from './lib/i18n'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Viewer from './components/Viewer'
+import AdAlert from './components/AdAlert'
 import { searchOpen, setSearchOpen } from './lib/ui'
 
 // Loaded the first time someone opens search, so the home page doesn't pay for the docs index.
@@ -37,6 +38,7 @@ export default function App(props: ParentProps) {
       </main>
       <Show when={!reading()}><Footer /></Show>
       <Viewer />
+      <AdAlert />
       <Show when={searchOpen()}>
         <Suspense>
           <Search />

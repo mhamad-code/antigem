@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Firestore rules for the AntiGem website.
+// Ads and products are readable by everyone. Only the admin account can write.
+// Publish these rules in Firebase console -> Firestore Database -> Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'OeR5wBD9ljhPXYLGnHlzBmFhlB22';
+    }
+
+    match /ads/{adId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Everything else stays closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

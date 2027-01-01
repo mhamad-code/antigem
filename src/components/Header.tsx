@@ -16,6 +16,7 @@ const links = [
   { href: '/showcase', label: t('Showcase', 'معرض الصور') },
   { href: '/how-it-works', label: t('How it works', 'كيف يعمل') },
   { href: '/docs', label: t('Docs', 'الوثائق') },
+  { href: '/products', label: t('See all our products', 'شاهد جميع منتجاتنا') },
 ]
 
 export default function Header() {

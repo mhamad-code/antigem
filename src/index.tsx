@@ -24,6 +24,9 @@ const HowItWorks = lazy(() => import('./pages/HowItWorks'))
 const DocsLayout = lazy(() => import('./pages/docs/DocsLayout'))
 const DocsIndex = lazy(() => import('./pages/docs/DocsIndex'))
 const DocPage = lazy(() => import('./pages/docs/DocPage'))
+const Products = lazy(() => import('./pages/Products'))
+const ProductPage = lazy(() => import('./pages/ProductPage'))
+const Admin = lazy(() => import('./pages/Admin'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 render(
@@ -32,6 +35,9 @@ render(
       <Route path="/" component={Home} />
       <Route path="/showcase" component={Showcase} />
       <Route path="/how-it-works" component={HowItWorks} />
+      <Route path="/products" component={Products} />
+      <Route path="/products/:id" component={ProductPage} />
+      <Route path="/admin" component={Admin} />
       <Route path="/docs" component={DocsLayout}>
         <Route path="/" component={DocsIndex} />
         <Route path="/*slug" component={DocPage} />
